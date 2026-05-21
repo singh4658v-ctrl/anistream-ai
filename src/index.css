@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", sans-serif;
+  
+  --color-theme-accent: var(--accent);
+  --color-theme-accent-sec: var(--accent-secondary);
+  --color-theme-accent-glow: var(--accent-glow);
+  --color-theme-bg: var(--bg-main);
+  --color-theme-card: var(--bg-card);
+  --color-theme-text: var(--text-primary);
+  --color-theme-text-muted: var(--text-secondary);
+  --color-theme-border: var(--border-color);
+  --color-theme-border-active: var(--border-color-active);
+}
+
+:root {
+  /* Default: Cyber Neon Theme */
+  --bg-main: #0B0F1A;
+  --bg-card: #141B2D;
+  --accent: #00D9FF;
+  --accent-secondary: #9D4EDD;
+  --accent-glow: #FF4D9D;
+  --text-primary: #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --border-color: rgba(0, 217, 255, 0.15);
+  --border-color-active: rgba(0, 217, 255, 0.41);
+  --glow-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+[data-theme="cyber-neon"] {
+  --bg-main: #0B0F1A;
+  --bg-card: #141B2D;
+  --accent: #00D9FF;
+  --accent-secondary: #9D4EDD;
+  --accent-glow: #FF4D9D;
+  --text-primary: #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --border-color: rgba(0, 217, 255, 0.15);
+  --border-color-active: rgba(0, 217, 255, 0.45);
+  --glow-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+[data-theme="cinema"] {
+  --bg-main: #090909;
+  --bg-card: #1A1A1A;
+  --accent: #E50914;
+  --accent-secondary: #F5C542;
+  --accent-glow: #E50914;
+  --text-primary: #F8F8F8;
+  --text-secondary: #6B7280;
+  --border-color: rgba(229, 9, 20, 0.18);
+  --border-color-active: rgba(229, 9, 20, 0.45);
+  --glow-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+}
+
+[data-theme="sakura"] {
+  --bg-main: #13090a;
+  --bg-card: #221215;
+  --accent: #FFB7C5;
+  --accent-secondary: #FF8FAB;
+  --accent-glow: #E63946;
+  --text-primary: #FFF5F7;
+  --text-secondary: #a89295;
+  --border-color: rgba(255, 183, 197, 0.2);
+  --border-color-active: rgba(255, 183, 197, 0.5);
+  --glow-shadow: 0 0 15px rgba(255, 143, 171, 0.4);
+}
+
+[data-theme="ultra-blue"] {
+  --bg-main: #050816;
+  --bg-card: #111827;
+  --accent: #2563EB;
+  --accent-secondary: #22D3EE;
+  --accent-glow: #22D3EE;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --border-color: rgba(37, 99, 235, 0.2);
+  --border-color-active: rgba(34, 211, 238, 0.5);
+  --glow-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+[data-theme="demon-dark"] {
+  --bg-main: #050505;
+  --bg-card: #140e0e;
+  --accent: #B91C1C;
+  --accent-secondary: #F97316;
+  --accent-glow: #7F1D1D;
+  --text-primary: #FAFAF9;
+  --text-secondary: #9CA3AF;
+  --border-color: rgba(185, 28, 28, 0.2);
+  --border-color-active: rgba(249, 115, 22, 0.5);
+  --glow-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+}
+
+[data-theme="galaxy"] {
+  --bg-main: #020617;
+  --bg-card: #0d0a21;
+  --accent: #7C3AED;
+  --accent-secondary: #EC4899;
+  --accent-glow: #06B6D4;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(124, 58, 237, 0.2);
+  --border-color-active: rgba(236, 72, 153, 0.5);
+  --glow-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+  font-family: "Poppins", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* Glassmorphism utility library */
+.glass-effect {
+  background: rgba(var(--accent-rgb, 14, 20, 31), 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+/* Subtle glowing classes */
+.neon-glow-btn {
+  box-shadow: var(--glow-shadow);
+  transition: all 0.3s ease;
+}
+.neon-glow-btn:hover {
+  box-shadow: 0 0 25px var(--accent);
+  background-color: var(--accent);
+  color: #000 !important;
+}
+
+@layer utilities {
+  .no-drag {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+  }
+}
+
+/* Custom falling sakura leaf animations */
+@keyframes sakura-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  background-color: #FFB7C5;
+  border-radius: 10px 0 10px 10px;
+  opacity: 0.8;
+  transform-origin: left top;
+  animation: sakura-fall linear infinite;
+  z-index: 5;
+}
+
+/* Theme-specific high-fidelity visual flairs for interactive elements */
+
+/* Common trans classes */
+.anime-btn-hover,
+.anime-card-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cyber neon: electric cyan blur outline and energetic cyber translation */
+[data-theme="cyber-neon"] .anime-btn-hover:hover,
+[data-theme="cyber-neon"] .anime-card-glow:hover {
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.45);
+  border-color: #00D9FF !important;
+  filter: brightness(1.1);
+}
+
+/* Anime Cinema: rich dramatic scarlet theatre aura glow */
+[data-theme="cinema"] .anime-btn-hover:hover,
+[data-theme="cinema"] .anime-card-glow:hover {
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+  border-color: #E50914 !important;
+  filter: brightness(1.15);
+}
+
+/* Sakura Japan: organic blooming cherry warm blossom light pulsing */
+[data-theme="sakura"] .anime-btn-hover:hover,
+[data-theme="sakura"] .anime-card-glow:hover {
+  box-shadow: 0 0 16px rgba(255, 183, 197, 0.5);
+  border-color: #FFB7C5 !important;
+  filter: brightness(1.1);
+}
+
+/* Ultra Blue: sci-fi charge lightning blue border sweep styling */
+[data-theme="ultra-blue"] .anime-btn-hover:hover,
+[data-theme="ultra-blue"] .anime-card-glow:hover {
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+  border-color: #22D3EE !important;
+  filter: brightness(1.12);
+}
+
+/* Demon Dark: deep carbon heat-shimmer embers red shadow flicker */
+[data-theme="demon-dark"] .anime-btn-hover:hover,
+[data-theme="demon-dark"] .anime-card-glow:hover {
+  box-shadow: 0 0 22px rgba(249, 115, 22, 0.55);
+  border-color: #F97316 !important;
+  filter: brightness(1.1);
+}
+
+/* Galaxy Space: stellar space nebular purplish star particles projection shadow */
+[data-theme="galaxy"] .anime-btn-hover:hover,
+[data-theme="galaxy"] .anime-card-glow:hover {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+  border-color: #EC4899 !important;
+  filter: brightness(1.15);
+}
+
+/* HIGH FIDELITY ENERGETIC BORDERS & BREATHING NEON LINES */
+
+/* Dynamic glowing outline wrapper */
+.energetic-border-container {
+  position: relative;
+  background: rgba(10, 10, 14, 0.7);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.energetic-border-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, var(--accent, #00D9FF), var(--accent-secondary, #9D4EDD), var(--accent-glow, #FF4D9D), var(--accent, #00D9FF));
+  background-size: 300% 100%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: energetic-move 6s linear infinite;
+  opacity: 0.65;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.energetic-border-container:hover::before {
+  opacity: 1;
+}
+
+@keyframes energetic-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Breathing Neon Ambient Lines */
+.neon-breathing-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-breathing-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent, #00D9FF), transparent);
+  animation: neon-breathe 3s ease-in-out infinite;
+}
+
+@keyframes neon-breathe {
+  0% {
+    opacity: 0.3;
+    transform: scaleX(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+    box-shadow: 0 0 10px var(--accent, #00D9FF);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scaleX(0.7);
+  }
+}
+
+/* Micro-interaction feedback details */
+.neon-input-premium {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.neon-input-premium:focus {
+  border-color: var(--accent, #00D9FF) !important;
+  box-shadow: 0 0 20px rgba(var(--accent-rgb, 0, 217, 255), 0.25), inset 0 0 10px rgba(var(--accent-rgb, 0, 217, 255), 0.05);
+}
+
+/* Interactive Status Light Pulse */
+.animate-pulse-cyan {
+  animation: pulse-cyan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-cyan {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  50% {
+    opacity: .5;
+    transform: scale(1.15);
+    box-shadow: 0 0 16px var(--accent);
+  }
+}
+
+/* Circular slow spin */
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+/* Infinite Telemetry Marquee text scrolling */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}

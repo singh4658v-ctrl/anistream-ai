@@ -1,0 +1,6 @@
+{
+  "name": "AniStream AI",
+  "description": "An advanced, AI-powered anime streaming platform with smart recommendations, multi-language support, offline downloads, and strict DRM protection features.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
