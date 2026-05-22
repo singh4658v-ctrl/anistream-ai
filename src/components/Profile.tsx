@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useProfile } from "../hooks/useProfile";
 import { AnimeGrid } from "./AnimeGrid";
-import { Download, History, Heart, Sparkles } from "lucide-react";
+import { History, Heart, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { Anime } from "../types";
 import { dummyAnime } from "../data";
@@ -32,12 +32,12 @@ export function Profile({ onPlay }: { onPlay: (anime: Anime) => void }) {
         </div>
         <div className="text-center md:text-left">
           <h1 className="text-3xl font-black text-white mb-2">My Library</h1>
-          <p className="text-neutral-400">Manage your watch history, favorites, and downloads.</p>
+          <p className="text-neutral-400">Manage your watch history and favorites.</p>
         </div>
       </div>
 
       {/* Stats/Tabs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-neutral-900/50 border border-neutral-800 p-6 rounded-xl flex items-center space-x-4">
           <div className="p-3 bg-rose-500/10 rounded-lg text-rose-500">
             <Heart className="w-6 h-6" />
@@ -55,16 +55,6 @@ export function Profile({ onPlay }: { onPlay: (anime: Anime) => void }) {
           <div>
             <div className="text-2xl font-bold text-white">{Object.keys(profile.watchedEpisodes).length}</div>
             <div className="text-sm text-neutral-400">Started Watch</div>
-          </div>
-        </div>
-        
-        <div className="bg-neutral-900/50 border border-neutral-800 p-6 rounded-xl flex items-center space-x-4">
-          <div className="p-3 bg-emerald-500/10 rounded-lg text-emerald-500">
-            <Download className="w-6 h-6" />
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-white">{profile.downloadQueue.length}</div>
-            <div className="text-sm text-neutral-400">In Download Queue</div>
           </div>
         </div>
       </div>
@@ -93,22 +83,6 @@ export function Profile({ onPlay }: { onPlay: (anime: Anime) => void }) {
               <Heart className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-neutral-400">No favorites yet</h3>
               <p className="text-neutral-500">Start adding anime to your favorites!</p>
-            </div>
-          )}
-        </section>
-
-        <section>
-          <div className="flex items-center gap-3 mb-6">
-            <Download className="w-6 h-6 text-emerald-500" />
-            <h2 className="text-2xl font-black text-white tracking-tight">Download Queue</h2>
-          </div>
-          {profile.downloadQueue.length > 0 ? (
-             <AnimeGrid title="" animes={profile.downloadQueue} onPlay={onPlay} itemsPerPage={12} />
-          ) : (
-             <div className="text-center py-10 bg-neutral-900/30 border border-neutral-800/50 rounded-xl">
-              <Download className="w-10 h-10 text-neutral-600 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-neutral-400">Empty Queue</h3>
-              <p className="text-neutral-500">Your offline download queue is empty.</p>
             </div>
           )}
         </section>

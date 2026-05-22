@@ -1,6 +1,6 @@
 import React from "react";
 import { type Anime } from "../types";
-import { Play, Download } from "lucide-react";
+import { Play } from "lucide-react";
 import { motion } from "motion/react";
 import { playHoverSoundLocal, playClickSoundLocal } from "../utils/soundEffects";
 
@@ -44,9 +44,6 @@ export const AnimeCard = React.memo(function AnimeCard({ anime, onClick }: Anime
         <div className="flex justify-center gap-4 mb-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-100">
           <div className="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white shadow-[0_0_20px_rgba(99,102,241,0.4)]">
              <Play className="w-6 h-6 fill-current ml-1" />
-          </div>
-          <div className="w-12 h-12 rounded-full bg-neutral-800/80 flex items-center justify-center text-white border border-neutral-700 hover:bg-neutral-700 transition-colors">
-             <Download className="w-6 h-6" />
           </div>
         </div>
         <h3 className="text-white font-bold text-base line-clamp-2 leading-tight drop-shadow-md">{anime.title}</h3>

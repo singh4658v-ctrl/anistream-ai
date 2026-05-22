@@ -4,21 +4,17 @@ import { Anime } from "../types";
 export interface UserProfile {
   favorites: Anime[];
   watchedEpisodes: Record<string, number[]>; // animeId -> array of watched episode numbers
-  downloadQueue: Anime[];
 }
 
 interface ProfileContextType {
   profile: UserProfile;
   toggleFavorite: (anime: Anime) => void;
   markEpisodeWatched: (animeId: string, episode: number) => void;
-  addToDownloadQueue: (anime: Anime) => void;
-  removeFromDownloadQueue: (animeId: string) => void;
 }
 
 const defaultProfile: UserProfile = {
   favorites: [],
   watchedEpisodes: {},
-  downloadQueue: [],
 };
 
 const ProfileContext = createContext<ProfileContextType | undefined>(undefined);
@@ -62,22 +58,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const addToDownloadQueue = (anime: Anime) => {
-    setProfile((prev) => {
-      if (prev.downloadQueue.some((a) => a.id === anime.id)) return prev;
-      return { ...prev, downloadQueue: [...prev.downloadQueue, anime] };
-    });
-  };
-
-  const removeFromDownloadQueue = (animeId: string) => {
-    setProfile((prev) => ({
-      ...prev,
-      downloadQueue: prev.downloadQueue.filter((a) => a.id !== animeId),
-    }));
-  };
-
   return (
-    <ProfileContext.Provider value={{ profile, toggleFavorite, markEpisodeWatched, addToDownloadQueue, removeFromDownloadQueue }}>
+    <ProfileContext.Provider value={{ profile, toggleFavorite, markEpisodeWatched }}>
       {children}
     </ProfileContext.Provider>
   );

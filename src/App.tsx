@@ -550,7 +550,7 @@ export default function App() {
               <span className="font-bold tracking-tight text-neutral-400">AniStream</span>
            </div>
            <p className="text-sm border-b border-neutral-800/50 pb-4 mb-4 inline-block">100% legal, ad-free streaming platform directly supporting animation creators globally.</p>
-           <p className="text-sm">Strictly DRM protected. Secure offline downloads enabled. 0 interruptions.</p>
+           <p className="text-sm">Strictly DRM protected. Multi-CDN delivery. 0 interruptions.</p>
         </div>
       </footer>
 

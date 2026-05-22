@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { X, Play, Settings, Type, LayoutGrid, Download, CheckCircle2, Heart, Plus, Minus, RotateCcw, Search, Sliders, Volume2 } from "lucide-react";
+import { X, Play, Settings, Type, LayoutGrid, CheckCircle2, Heart, Plus, Minus, RotateCcw, Sliders, Volume2 } from "lucide-react";
 import { type Anime } from "../types";
 import { motion, AnimatePresence } from "motion/react";
 import { useProfile } from "../hooks/useProfile";
@@ -11,10 +11,8 @@ interface PlayerModalProps {
 }
 
 export function PlayerModal({ anime, onClose }: PlayerModalProps) {
-  const { profile, toggleFavorite, addToDownloadQueue, markEpisodeWatched } = useProfile();
+  const { profile, toggleFavorite, markEpisodeWatched } = useProfile();
   const [isPlaying, setIsPlaying] = useState(false);
-  const [downloading, setDownloading] = useState(false);
-  const [downloadProgress, setDownloadProgress] = useState(0);
   const availableAudioTracks = Array.from(new Set([anime.originalLanguage, ...anime.dubLanguages]));
   const defaultAudio = availableAudioTracks.includes("English") ? "English" : anime.originalLanguage;
   
@@ -30,7 +28,6 @@ export function PlayerModal({ anime, onClose }: PlayerModalProps) {
   // Real-time subtitle timing synchronization states
   const [currentTime, setCurrentTime] = useState(0);
   const [subDelay, setSubDelay] = useState(0); // in seconds, positive = delay, negative = ahead
-  const [subSearchQuery, setSubSearchQuery] = useState("");
   
   // Advanced video control parameters
   const [playbackSpeed, setPlaybackSpeed] = useState("1.00x");
@@ -154,29 +151,6 @@ export function PlayerModal({ anime, onClose }: PlayerModalProps) {
       clearTimeout(t3);
     };
   }, [anime.id, reverifyCount, markEpisodeWatched]);
-
-  useEffect(() => {
-    if (downloading && downloadProgress < 100) {
-      const interval = setInterval(() => {
-        setDownloadProgress(p => {
-          const next = Math.min(p + Math.floor(Math.random() * 15), 100);
-          if (next === 100) {
-            addToDownloadQueue(anime);
-          }
-          return next;
-        });
-      }, 500);
-      return () => clearInterval(interval);
-    }
-  }, [downloading, downloadProgress, addToDownloadQueue, anime]);
-
-  const handleDownload = () => {
-    if (downloadProgress === 100 || profile.downloadQueue.some(a => a.id === anime.id)) return;
-    setDownloading(true);
-    setDownloadProgress(0);
-  };
-  
-  const isDownloaded = profile.downloadQueue.some(a => a.id === anime.id) || downloadProgress === 100;
 
   return (
     <AnimatePresence>
@@ -674,48 +648,13 @@ export function PlayerModal({ anime, onClose }: PlayerModalProps) {
                     </span>
                   </div>
 
-                  {/* Subtitle track search and filter */}
-                  <div className="relative mb-3">
-                    <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input 
-                      type="text" 
-                      placeholder="Search subtitles (e.g. Hindi, French)..." 
-                      value={subSearchQuery}
-                      onChange={(e) => setSubSearchQuery(e.target.value)}
-                      className="w-full bg-neutral-950 border border-neutral-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500/50 transition-colors"
-                    />
-                    {subSearchQuery && (
-                      <button 
-                        onClick={() => setSubSearchQuery("")}
-                        className="text-[10px] text-neutral-400 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2 bg-neutral-800 px-1 rounded-sm"
-                      >
-                        Clear
-                      </button>
-                    )}
-                  </div>
-
                   <div className="flex flex-wrap gap-2 text-xs max-h-36 overflow-y-auto pr-2 custom-scrollbar border border-neutral-800/50 p-2 rounded-lg bg-neutral-950/40">
-                    {/* Map Off Option */}
-                    {["Off"]
-                      .filter(lang => lang.toLowerCase().includes(subSearchQuery.toLowerCase()))
-                      .map((lang) => (
+                    {/* Only Off and English available as per request */}
+                    {["Off", "English"].map((lang) => (
                         <button 
                           key={`sub-${lang}`}
                           onClick={() => setSubLang(lang)}
-                          className={`px-2.5 py-1.5 rounded-md transition duration-150 border text-xs ${subLang === lang ? 'bg-rose-500/20 text-rose-300 border-rose-500/30 font-medium' : 'bg-neutral-900 text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800'}`}
-                        >
-                          {lang}
-                        </button>
-                    ))}
-                    
-                    {/* Map all matching languages */}
-                    {allLanguages
-                      .filter(lang => lang !== "Off" && lang.toLowerCase().includes(subSearchQuery.toLowerCase()))
-                      .map((lang) => (
-                        <button 
-                          key={`sub-${lang}`}
-                          onClick={() => setSubLang(lang)}
-                          className={`px-2.5 py-1.5 rounded-md transition duration-150 border text-xs ${subLang === lang ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30 font-medium' : 'bg-neutral-900 text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800'}`}
+                          className={`px-3 py-1.5 rounded-md transition duration-150 border text-xs min-w-[70px] ${subLang === lang ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30 font-bold' : 'bg-neutral-900 text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800'}`}
                         >
                           {lang}
                         </button>
@@ -770,28 +709,9 @@ export function PlayerModal({ anime, onClose }: PlayerModalProps) {
 
               <div className="bg-neutral-900 rounded-lg p-5 border border-neutral-800">
                  <div className="flex flex-col gap-4">
-                    <button 
-                      onClick={handleDownload}
-                      disabled={isDownloaded}
-                      className={`flex items-center justify-center gap-2 p-3 rounded font-medium transition ${
-                        isDownloaded
-                          ? 'bg-green-500/10 text-green-500 border border-green-500/20' 
-                          : 'bg-indigo-600 hover:bg-indigo-500 text-white'
-                      }`}
-                    >
-                      {isDownloaded ? (
-                        <><CheckCircle2 className="w-5 h-5" /> In Download Queue</>
-                      ) : downloading ? (
-                        `Downloading... ${downloadProgress}%`
-                      ) : (
-                        <><Download className="w-5 h-5" /> Download for Offline</>
-                      )}
-                    </button>
-                    {downloading && downloadProgress < 100 && !isDownloaded && (
-                      <div className="w-full bg-neutral-800 rounded-full h-1.5 mb-2 overflow-hidden">
-                        <div className="bg-indigo-500 h-1.5 rounded-full transition-all duration-300" style={{ width: `${downloadProgress}%` }}></div>
-                      </div>
-                    )}
+                    <p className="text-xs text-neutral-500 text-center">
+                       This stream is optimized for online playback. Peer-to-peer relay and multi-CDN delivery ensure zero buffering.
+                    </p>
                  </div>
               </div>
             </div>
